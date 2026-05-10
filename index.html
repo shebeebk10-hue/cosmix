@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmicX | Journey Beyond The Stars</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        :root {
+    --bg-dark: #05070a;
+    --neon-cyan: #00f2ff;
+    --neon-purple: #bc13fe;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Navbar Styling */
+.navbar {
+    padding: 30px 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: white !important;
+}
+
+.logo span { color: var(--neon-cyan); }
+
+.nav-link {
+    font-size: 1.1rem; /* Increased Nav Font Size */
+    font-weight: 400;
+    margin-left: 30px;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+    transition: 0.3s ease-in-out;
+}
+
+.nav-link:hover {
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+/* Hero Section */
+.hero-section {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.6)), 
+                url('images/nebula.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax-like effect */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.next-mission-badge {
+    display: inline-block;
+    padding: 5px 20px;
+    border: 1px solid var(--neon-cyan);
+    border-radius: 50px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+    margin-bottom: 30px;
+    background: rgba(0, 242, 255, 0.1);
+}
+
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(3rem, 8vw, 6.5rem); /* Fluid typography: scales with screen width */
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.glow-text {
+    background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    max-width: 850px; /* Wider subtitle for the 100% look */
+    margin: 20px auto;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.hero-btns { margin-top: 40px; }
+
+.btn-explore {
+    background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+    border: none;
+    color: black;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-right: 15px;
+    transition: 0.4s;
+}
+
+.btn-explore:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+}
+
+.btn-trailer {
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.btn-trailer:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+
+
+
+
+
+/* Missions Section General */
+.missions-section {
+    background-color: var(--bg-dark);
+    padding: 100px 0;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.section-tagline {
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: #a0a0a0;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Mission Cards Styling */
+.mission-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: left;
+    transition: all 0.4s ease;
+    height: 100%;
+    backdrop-filter: blur(10px);
+}
+
+.mission-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--neon-purple);
+    box-shadow: 0 10px 30px rgba(188, 19, 254, 0.2);
+}
+
+/* Icon Box */
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 242, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.icon-box i {
+    color: var(--neon-cyan);
+    font-size: 1.5rem;
+}
+
+/* Card Text */
+.mission-code {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-purple);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.mission-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.mission-text {
+    color: #b0b0b0;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+
+
+
+
+
+.planets-section {
+    background-color: #05070a;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 120px 0;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Optional glowing background */
+.planets-section::before{
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+
+    background: radial-gradient(
+    circle,
+    rgba(0,242,255,0.08),
+    transparent 70%
+    );
+
+    top: -200px;
+    left: -200px;
+
+    z-index: 0;
+}
+
+/* SECTION TITLE SPACING */
+.planets-header{
+    margin-bottom: 90px;
+    position: relative;
+    z-index: 2;
+}
+
+.planets-subtitle{
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.planets-title{
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: clamp(2.5rem, 6vw, 5rem);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    background:
+    linear-gradient(
+    to right,
+    white,
+    var(--neon-cyan),
+    var(--neon-purple)
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* PLANET CARD */
+.planet-card {
+
+    position: relative;
+    z-index: 2;
+
+    background:
+    linear-gradient(
+    180deg,
+    rgba(20, 30, 48, 0.6) 0%,
+    rgba(5, 7, 10, 0.95) 100%
+    );
+
+    border: 1px solid rgba(255,255,255,0.06);
+
+    border-radius: 30px;
+
+    padding: 55px 25px;
+
+    text-align: center;
+
+    transition: 0.5s ease;
+
+    cursor: pointer;
+
+    margin: 12px;
+
+    overflow: hidden;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,0.4);
+}
+
+.planet-card:hover{
+
+    transform: translateY(-12px);
+
+    border-color: rgba(0,242,255,0.3);
+
+    box-shadow:
+    0 0 30px rgba(0,242,255,0.15);
+}
+
+/* PLANET IMAGE */
+.planet-img {
+
+    width: 180px;
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    margin-bottom: 30px;
+
+    border: 4px solid rgba(255,255,255,0.9);
+
+    box-shadow:
+    0 0 30px rgba(0,242,255,0.25);
+
+    transition: 0.6s ease;
+
+    display: block;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    background: black;
+}
+
+/* Hover Animation */
+.planet-card:hover .planet-img {
+
+    transform:
+    scale(1.08)
+    rotate(8deg);
+
+    box-shadow:
+    0 0 40px var(--neon-cyan),
+    0 0 80px rgba(0,242,255,0.3);
+}
+
+/* PLANET TEXT */
+.planet-name {
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 2rem;
+
+    margin-bottom: 8px;
+
+    color: white;
+}
+
+.planet-type {
+
+    color: #9ca3af;
+
+    font-size: 0.95rem;
+
+    margin-bottom: 22px;
+
+    letter-spacing: 1px;
+}
+
+/* MOON BADGE */
+.moon-badge {
+
+    display: inline-block;
+
+    border: 1px solid var(--neon-cyan);
+
+    color: var(--neon-cyan);
+
+    padding: 6px 18px;
+
+    border-radius: 50px;
+
+    font-size: 0.8rem;
+
+    background:
+    rgba(0,242,255,0.08);
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.4s ease;
+}
+
+.planet-card:hover .moon-badge{
+
+    background:
+    rgba(0,242,255,0.18);
+
+    box-shadow:
+    0 0 15px rgba(0,242,255,0.3);
+}
+
+/* SWIPER CONTAINER */
+.swiper{
+    padding-bottom: 80px !important;
+}
+
+/* SWIPER DOTS LOWER */
+.swiper-pagination{
+    bottom: 0px !important;
+}
+
+/* SWIPER DOTS */
+.swiper-pagination-bullet {
+
+    background:
+    var(--neon-purple) !important;
+
+    width: 10px;
+    height: 10px;
+
+    opacity: 0.6;
+
+    margin: 0 6px !important;
+
+    transition: 0.3s;
+}
+
+.swiper-pagination-bullet-active {
+
+    opacity: 1;
+
+    transform: scale(1.2);
+
+    box-shadow:
+    0 0 12px var(--neon-purple);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .planets-section{
+        padding: 100px 0;
+    }
+
+    .planets-header{
+        margin-bottom: 60px;
+    }
+
+    .planet-img{
+        width: 150px;
+        height: 150px;
+    }
+
+    .planet-name{
+        font-size: 1.6rem;
+    }
+
+    .swiper{
+        padding-bottom: 70px !important;
+    }
+}
+
+
+
+
+
+
+
+.stats-section {
+    background-color: var(--bg-dark);
+    padding: 80px 0;
+}
+
+.stats-glass-container {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 60px 40px;
+    backdrop-filter: blur(15px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem; /* Big impact numbers */
+    font-weight: 800;
+    background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #a0a0a0;
+    text-transform: uppercase;
+}
+
+
+
+
+
+
+.gallery-section {
+
+    background-color: var(--bg-dark);
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 100px 0;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+/* Optional glowing background effect */
+.gallery-section::before{
+
+    content: "";
+
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(0,242,255,0.06),
+    transparent 70%
+    );
+
+    top: -250px;
+    right: -250px;
+
+    z-index: 0;
+}
+
+/* Keep content above glow */
+.gallery-section .container{
+    position: relative;
+    z-index: 2;
+}
+
+.gallery-item {
+
+    position: relative;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    background: #111;
+
+    transition: 0.4s ease;
+
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Hover Card Glow */
+.gallery-item:hover{
+
+    transform: translateY(-8px);
+
+    box-shadow:
+    0 0 25px rgba(0,242,255,0.15);
+}
+
+/* Featured image */
+.gallery-item.featured {
+
+    height: 520px;
+}
+
+/* Small images */
+.gallery-item.small {
+
+    height: 250px;
+}
+
+.gallery-img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+/* Zoom Effect */
+.gallery-item:hover .gallery-img {
+
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+    linear-gradient(
+    to top,
+    rgba(0,0,0,0.85) 0%,
+    transparent 45%
+    );
+
+    display: flex;
+
+    align-items: flex-end;
+
+    padding: 25px;
+
+    opacity: 1;
+
+    transition: 0.4s ease;
+}
+
+.gallery-label {
+
+    font-family: 'Poppins', sans-serif;
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    color: white;
+
+    font-size: 1.1rem;
+}
+
+/* Overlay Glow */
+.gallery-item:hover .gallery-overlay {
+
+    background:
+    linear-gradient(
+    to top,
+    rgba(0,242,255,0.25) 0%,
+    transparent 60%
+    );
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .gallery-section{
+
+        padding: 80px 0;
+    }
+
+    .gallery-item.featured{
+
+        height: 350px;
+    }
+
+    .gallery-item.small{
+
+        height: 220px;
+    }
+}
+
+
+
+
+
+
+.launches-section {
+    background-color: var(--bg-dark);
+    position: relative;
+
+    /* Bigger section */
+    min-height: 120vh;
+
+    padding: 140px 0;
+
+    display: flex;
+    align-items: center;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 0;
+}
+
+/* The vertical glowing line */
+.timeline-line {
+    position: absolute;
+
+    width: 4px;
+
+    background:
+    linear-gradient(
+    to bottom,
+    var(--neon-cyan),
+    var(--neon-purple),
+    var(--neon-cyan)
+    );
+
+    top: 0;
+    bottom: 0;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    box-shadow:
+    0 0 25px rgba(0, 242, 255, 0.7);
+}
+
+
+.timeline-item {
+    padding: 40px 0;
+    width: 50%;
+    position: relative;
+}
+
+/* Left & Right Position */
+.timeline-item.left {
+    left: 0;
+    padding-right: 80px;
+    text-align: right;
+}
+
+.timeline-item.right {
+    left: 50%;
+    padding-left: 80px;
+    text-align: left;
+}
+
+/* The Rocket Dots on the line */
+.timeline-dot {
+
+    position: absolute;
+
+    top: 55px;
+
+    width: 60px;
+    height: 60px;
+
+    background: var(--bg-dark);
+
+    border: 3px solid var(--neon-cyan);
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--neon-cyan);
+
+    font-size: 1.4rem;
+
+    z-index: 2;
+
+    box-shadow:
+    0 0 25px var(--neon-cyan);
+}
+
+.left .timeline-dot {
+    right: -30px;
+}
+
+.right .timeline-dot {
+    left: -30px;
+}
+
+/* Launch Cards */
+.launch-card {
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.02)
+    );
+
+      border: 1px solid rgba(255,255,255,0.1);
+
+    padding: 45px;
+
+    border-radius: 28px;
+
+    backdrop-filter: blur(12px);
+
+    transition: 0.4s ease;
+
+    min-height: 260px;
+}
+
+.launch-card:hover {
+
+    border-color: var(--neon-cyan);
+
+    transform:
+    translateY(-10px)
+    scale(1.02);
+
+    background:
+    rgba(0,242,255,0.05);
+
+    box-shadow:
+    0 0 30px rgba(0,242,255,0.15);
+}
+
+/* Launch Date */
+.launch-date {
+
+    color: var(--neon-cyan);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 1rem;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+/* Launch Title */
+.launch-title {
+
+    font-weight: 700;
+
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+
+    color: white;
+}
+
+/* Location */
+.launch-location {
+
+    font-size: 1rem;
+
+    color: #999;
+
+    margin-bottom: 20px;
+}
+
+/* Description */
+.launch-desc {
+
+    color: #b0b0b0;
+
+    font-size: 1.05rem;
+
+    line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .launches-section {
+
+        padding: 100px 0;
+
+        min-height: auto;
+    }
+
+    .timeline-line {
+        left: 35px;
+    }
+
+    .timeline-item {
+
+        width: 100% !important;
+
+        padding-left: 100px !important;
+
+        padding-right: 20px !important;
+
+        text-align: left !important;
+    }
+
+    .timeline-item.left {
+        padding-right: 20px;
+    }
+
+    .left .timeline-dot,
+    .right .timeline-dot {
+
+        left: 5px;
+
+        width: 50px;
+        height: 50px;
+    }
+
+    .launch-card {
+
+        padding: 35px;
+
+        min-height: auto;
+    }
+
+    .launch-title {
+        font-size: 1.6rem;
+    }
+}
+
+
+
+
+
+
+/* Footer Styling */
+.footer-section {
+
+    background-color: #030508;
+
+    padding: 120px 0 50px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+/* Optional glow background */
+.footer-section::before{
+
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(0,242,255,0.08),
+    transparent 70%
+    );
+
+    top: -200px;
+    right: -150px;
+
+    z-index: 0;
+}
+
+/* Keep content above glow */
+.footer-section .container{
+    position: relative;
+    z-index: 2;
+}
+
+/* ABOUT TEXT */
+.footer-about {
+
+    color: #b5b5b5;
+
+    font-size: 1.05rem;
+
+    line-height: 1.9;
+}
+
+/* HEADINGS */
+.footer-heading {
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 1.35rem;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 32px;
+
+    color: var(--neon-cyan);
+}
+
+.heading-purple {
+
+    color: var(--neon-purple);
+}
+
+/* LINK LISTS */
+.footer-links,
+.contact-info {
+
+    list-style: none;
+
+    padding: 0;
+}
+
+.footer-links li,
+.contact-info li {
+
+    margin-bottom: 16px;
+
+    color: #e0e0e0;
+
+    font-size: 1.08rem;
+}
+
+/* LINKS */
+.footer-links a {
+
+    text-decoration: none;
+
+    color: #e0e0e0;
+
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+
+    color: var(--neon-cyan);
+
+    padding-left: 8px;
+
+    text-shadow:
+    0 0 10px rgba(0,242,255,0.4);
+}
+
+/* SOCIAL ICONS */
+.social-links a {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 50%;
+
+    color: white;
+
+    margin-right: 15px;
+
+    text-decoration: none;
+
+    transition: 0.4s ease;
+
+    background:
+    rgba(255,255,255,0.03);
+
+    font-size: 1.1rem;
+}
+
+.social-links a:hover {
+
+    border-color: var(--neon-cyan);
+
+    color: var(--neon-cyan);
+
+    transform: translateY(-5px);
+
+    box-shadow:
+    0 0 20px rgba(0,242,255,0.35);
+}
+
+/* DIVIDER */
+.footer-divider {
+
+    margin: 80px 0 40px 0;
+
+    background-color: rgba(255,255,255,0.1);
+
+    opacity: 1;
+}
+
+/* BOTTOM BAR */
+.footer-bottom p {
+
+    color: #777;
+
+    font-size: 0.95rem;
+
+    margin: 0;
+}
+
+.latin-text {
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 0.82rem !important;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .footer-section{
+
+        padding: 90px 0 40px 0;
+    }
+
+    .footer-heading{
+
+        margin-top: 40px;
+    }
+
+    .social-links a{
+
+        width: 48px;
+        height: 48px;
+    }
+}
+
+
+html{
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   GLOBAL STAR BACKGROUND
+========================= */
+
+body::before{
+    content: "";
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 80% 20%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1.5px 1.5px at 70% 80%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 40% 70%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1.5px 1.5px at 10% 90%, rgba(255,255,255,0.8), transparent);
+
+    background-size: 600px 600px;
+
+    animation: twinkle 10s linear infinite;
+
+    opacity: 0.5;
+
+    z-index: -3;
+
+    pointer-events: none;
+}
+
+@keyframes twinkle{
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-10px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+/* =========================
+   SHOOTING STARS
+========================= */
+
+body::after{
+    content: "";
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: -2;
+
+    background:
+    linear-gradient(
+    -45deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.9) 50%,
+    rgba(255,255,255,0) 100%
+    );
+
+    width: 3px;
+    height: 180px;
+
+    animation: shootingStar 6s linear infinite;
+}
+
+@keyframes shootingStar{
+
+    0%{
+        transform:
+        translate(-200px, -200px)
+        rotate(-45deg);
+
+        opacity: 0;
+    }
+
+    10%{
+        opacity: 1;
+    }
+
+    20%{
+        transform:
+        translate(120vw, 120vh)
+        rotate(-45deg);
+
+        opacity: 0;
+    }
+
+    100%{
+        transform:
+        translate(120vw, 120vh)
+        rotate(-45deg);
+
+        opacity: 0;
+    }
+}
+
+/* =========================
+   HERO SECTION SPECIAL FX
+========================= */
+
+.hero-section{
+    position: relative;
+    overflow: hidden;
+}
+
+/* Extra Stars Layer */
+.hero-section::before{
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+    radial-gradient(2px 2px at 10% 20%, white, transparent),
+    radial-gradient(2px 2px at 30% 80%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 90% 70%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1.5px 1.5px at 50% 50%, rgba(255,255,255,0.9), transparent);
+
+    background-size: 500px 500px;
+
+    opacity: 0.7;
+
+    animation: heroStars 15s linear infinite;
+
+    z-index: 0;
+}
+
+@keyframes heroStars{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-20px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+/* Hero content above stars */
+.hero-section .container-fluid{
+    position: relative;
+    z-index: 2;
+}
+
+<style>
+
+:root {
+    --bg-dark: #05070a;
+    --neon-cyan: #00f2ff;
+    --neon-purple: #bc13fe;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background:
+    radial-gradient(
+    ellipse at bottom,
+    #09111f 0%,
+    #05070a 60%,
+    #020305 100%
+    );
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+
+    margin: 0;
+
+    overflow-x: hidden;
+
+    position: relative;
+}
+
+/* =========================================
+   GLOBAL STAR BACKGROUND
+========================================= */
+
+body::before{
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1.5px 1.5px at 70% 80%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 40% 70%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 10% 90%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 55% 15%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 15% 50%, rgba(255,255,255,0.8), transparent);
+
+    background-size: 700px 700px;
+
+    animation: starsMove 20s linear infinite;
+
+    opacity: 0.45;
+
+    z-index: -5;
+
+    pointer-events: none;
+}
+
+/* SECOND STAR LAYER */
+
+body::after{
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+    radial-gradient(1px 1px at 25% 25%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 45% 90%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 5% 60%, rgba(255,255,255,0.7), transparent);
+
+    background-size: 500px 500px;
+
+    animation: twinkle 8s ease-in-out infinite;
+
+    opacity: 0.3;
+
+    z-index: -4;
+
+    pointer-events: none;
+}
+
+/* STAR ANIMATIONS */
+
+@keyframes starsMove{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    100%{
+        transform: translateY(-100px);
+    }
+}
+
+@keyframes twinkle{
+
+    0%{
+        opacity: 0.2;
+    }
+
+    50%{
+        opacity: 0.5;
+    }
+
+    100%{
+        opacity: 0.2;
+    }
+}
+
+/* =========================================
+   SHOOTING STARS
+========================================= */
+
+.shooting-star{
+
+    position: fixed;
+
+    top: -250px;
+
+    width: 3px;
+    height: 220px;
+
+    background:
+    linear-gradient(
+    to bottom,
+    rgba(255,255,255,1),
+    rgba(255,255,255,0)
+    );
+
+    border-radius: 50px;
+
+    transform: rotate(-45deg);
+
+    pointer-events: none;
+
+    z-index: -2;
+
+    opacity: 0;
+}
+
+/* STAR 1 */
+
+.star-1{
+    left: 10%;
+    animation: meteor 7s linear infinite;
+}
+
+/* STAR 2 */
+
+.star-2{
+    left: 45%;
+    animation: meteor 10s linear infinite;
+    animation-delay: 2s;
+}
+
+/* STAR 3 */
+
+.star-3{
+    left: 75%;
+    animation: meteor 8s linear infinite;
+    animation-delay: 4s;
+}
+
+/* STAR 4 */
+
+.star-4{
+    left: 90%;
+    animation: meteor 12s linear infinite;
+    animation-delay: 1s;
+}
+
+/* METEOR ANIMATION */
+
+@keyframes meteor{
+
+    0%{
+        transform:
+        translate(0,0)
+        rotate(-45deg);
+
+        opacity: 0;
+    }
+
+    10%{
+        opacity: 1;
+    }
+
+    100%{
+        transform:
+        translate(1400px,1400px)
+        rotate(-45deg);
+
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   KEEP CONTENT ABOVE STARS
+========================================= */
+
+.container-fluid,
+.container{
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    padding: 30px 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+    backdrop-filter: blur(8px);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: white !important;
+}
+
+.logo span {
+    color: var(--neon-cyan);
+}
+
+.nav-link {
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-left: 30px;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+    transition: 0.3s ease-in-out;
+}
+
+.nav-link:hover {
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background: transparent;
+}
+
+/* HERO GLOW */
+
+.hero-section::before{
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+    radial-gradient(
+    circle at center,
+    rgba(0,242,255,0.08),
+    transparent 70%
+    );
+
+    z-index: 0;
+}
+
+.next-mission-badge {
+    display: inline-block;
+    padding: 5px 20px;
+    border: 1px solid var(--neon-cyan);
+    border-radius: 50px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+    margin-bottom: 30px;
+    background: rgba(0, 242, 255, 0.1);
+}
+
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.glow-text {
+    background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    max-width: 850px;
+    margin: 20px auto;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+}
+
+/* BUTTONS */
+
+.hero-btns {
+    margin-top: 40px;
+}
+
+.btn-explore {
+    background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+    border: none;
+    color: black;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-right: 15px;
+    transition: 0.4s;
+}
+
+.btn-explore:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+}
+
+.btn-trailer {
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.btn-trailer:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+/* =========================================
+   MAKE ALL SECTIONS TRANSPARENT
+========================================= */
+
+.missions-section,
+.planets-section,
+.stats-section,
+.gallery-section,
+.launches-section,
+.footer-section{
+
+    position: relative;
+
+    background: transparent !important;
+
+    overflow: hidden;
+}
+
+/* =========================================
+   SECTION GLOW OVERLAY
+========================================= */
+
+.missions-section::before,
+.planets-section::before,
+.gallery-section::before,
+.launches-section::before,
+.footer-section::before{
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+    radial-gradient(
+    circle at top,
+    rgba(0,242,255,0.04),
+    transparent 70%
+    );
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+/* =========================================
+   KEEP ALL YOUR OTHER CSS BELOW THIS
+   (MISSIONS / PLANETS / GALLERY /
+   STATS / LAUNCHES / FOOTER)
+========================================= */
+
+
+    </style>
+</head>
+<body>
+
+    <div class="shooting-star star-1"></div>
+<div class="shooting-star star-2"></div>
+<div class="shooting-star star-3"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-fluid px-5"> <a class="navbar-brand logo" href="#"><i class="fas fa-rocket"></i> COSMIC<span>X</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+
+    <li class="nav-item">
+        <a class="nav-link" href="#home">Home</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="#missions">Missions</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="#planets">Planets</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="#gallery">Gallery</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="#launches">Launches</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="#contact">Contact</a>
+    </li>
+
+</ul>
+        </div>
+    </div>
+</nav>
+
+<section id="home" class="hero-section">    <div class="container-fluid px-0 text-center"> <div class="next-mission-badge">
+            NEXT MISSION • 2026
+        </div>
+        <h1 class="hero-title">Journey<br>Beyond<br><span class="glow-text">The Stars</span></h1>
+        <p class="hero-subtitle">
+           <br><br><br> Discover galaxies, planets, and the future of space exploration. Step aboard <br> 
+            humanity's most ambitious voyage into the cosmos.
+        </p>
+        <div class="hero-btns">
+            <a href="#" class="btn btn-explore">Explore Missions <i class="fas fa-arrow-right"></i></a>
+            <a href="#" class="btn btn-trailer"><i class="fas fa-play"></i> Watch Trailer</a>
+        </div>
+    </div>
+</section>
+<section id="missions" class="missions-section py-5">    <div class="container-fluid px-5 text-center">
+        <p class="section-tagline">// CURRENT OPERATIONS</p>
+        <h2 class="section-title">Active <span class="glow-text">Space Missions</span></h2>
+        <p class="section-description">Pushing the boundaries of human exploration across the solar system.</p>
+
+        <div class="row g-4 mt-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="mission-card">
+                    <div class="icon-box">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <p class="mission-code">ARTEMIS IV</p>
+                    <h3 class="mission-name">Moon Mission</h3>
+                    <p class="mission-text">Returning humans to the lunar surface and establishing a sustainable base camp at the south pole.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="mission-card">
+                    <div class="icon-box">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <p class="mission-code">MARS-2030</p>
+                    <h3 class="mission-name">Mars Mission</h3>
+                    <p class="mission-text">First crewed expedition to the red planet — a 6-month transit aboard the Starship interplanetary craft.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="mission-card">
+                    <div class="icon-box">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <p class="mission-code">TITAN ORBITER</p>
+                    <h3 class="mission-name">Saturn Exploration</h3>
+                    <p class="mission-text">Robotic mission orbiting Saturn's moon Titan to study its methane lakes and prebiotic chemistry.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="planets" class="planets-section py-5">    <div class="container-fluid px-5 text-center">
+        <p class="section-tagline">// SOLAR SYSTEM</p>
+        <h2 class="section-title">Worlds <span class="glow-text">Worth Exploring</span></h2>
+
+        <div class="swiper planetSwiper mt-5">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="planet-card">
+                        <img src="Earth.png" alt="Earth" class="planet-img">
+                        <h3 class="planet-name">Earth</h3>
+                        <p class="planet-type">Home</p>
+                        <span class="moon-badge">1 Moon</span>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="planet-card">
+                        <img src="Mars.png" alt="Mars" class="planet-img">
+                        <h3 class="planet-name">Mars</h3>
+                        <p class="planet-type">Red Planet</p>
+                        <span class="moon-badge">2 Moons</span>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="planet-card">
+                        <img src="Jupiter.png" alt="Jupiter" class="planet-img">
+                        <h3 class="planet-name">Jupiter</h3>
+                        <p class="planet-type">Gas Giant</p>
+                        <span class="moon-badge">95 Moons</span>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="planet-card">
+                        <img src="Saturn.png" alt="Saturn" class="planet-img">
+                        <h3 class="planet-name">Saturn</h3>
+                        <p class="planet-type">Ringed</p>
+                        <span class="moon-badge">146 Moons</span>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="planet-card">
+                        <img src="Venus.png" alt="Venus" class="planet-img">
+                        <h3 class="planet-name">Venus</h3>
+                        <p class="planet-type">Extreme</p>
+                        <span class="moon-badge">0 Moons</span>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="stats-section py-5">
+    <div class="container-fluid px-5">
+        <div class="stats-glass-container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4 mb-md-0">
+                    <h2 class="stat-number" data-target="247">247</h2>
+                    <p class="stat-label">MISSIONS LAUNCHED</p>
+                </div>
+                <div class="col-md-3 col-6 mb-4 mb-md-0">
+                    <h2 class="stat-number" data-target="638">638</h2>
+                    <p class="stat-label">ASTRONAUTS</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h2 class="stat-number" data-target="4521">4521</h2>
+                    <p class="stat-label">SATELLITES</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h2 class="stat-number" data-target="12">12</h2>
+                    <p class="stat-label">PLANETS STUDIED</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="gallery" class="gallery-section py-5">    <div class="container-fluid px-5">
+        <div class="text-center mb-5">
+            <p class="section-tagline">// VISUAL ARCHIVE</p>
+            <h2 class="section-title">Cosmic <span class="glow-text">Gallery</span></h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="gallery-item featured">
+                    <img src="Space walk.jpg" alt="Spacewalk" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-label">Spacewalk</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <div class="gallery-item small">
+                            <img src="Nebula.jpg" alt="Nebula" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <span class="gallery-label">Nebula</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="gallery-item small">
+                            <img src="Launch.jpg" alt="Launch" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <span class="gallery-label">Launch</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="gallery-item small">
+                            <img src="Galaxy.jpg" alt="Galaxy" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <span class="gallery-label">Galaxy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="gallery-item small">
+                            <img src="Mars rover.jpg" alt="Mars Rover" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <span class="gallery-label">Mars Rover</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+<section id="launches" class="launches-section py-5">    <div class="container-fluid px-5">
+        <div class="text-center mb-5">
+            <p class="section-tagline">// COUNTDOWN</p>
+            <h2 class="section-title">Upcoming <span class="glow-text">Launches</span></h2>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item left">
+                <div class="timeline-dot"><i class="fas fa-rocket"></i></div>
+                <div class="launch-card">
+                    <p class="launch-date"><i class="far fa-calendar-alt"></i> MAR 12, 2026</p>
+                    <h3 class="launch-title">Falcon Heavy — Europa Clipper</h3>
+                    <p class="launch-location"><i class="fas fa-map-marker-alt"></i> Cape Canaveral, FL</p>
+                    <p class="launch-desc">Robotic probe en route to Jupiter's icy moon Europa.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-dot"><i class="fas fa-rocket"></i></div>
+                <div class="launch-card">
+                    <p class="launch-date"><i class="far fa-calendar-alt"></i> JUN 04, 2026</p>
+                    <h3 class="launch-title">Starship — Lunar Gateway</h3>
+                    <p class="launch-location"><i class="fas fa-map-marker-alt"></i> Boca Chica, TX</p>
+                    <p class="launch-desc">Cargo delivery to the lunar orbital station.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="timeline-dot"><i class="fas fa-rocket"></i></div>
+                <div class="launch-card">
+                    <p class="launch-date"><i class="far fa-calendar-alt"></i> SEP 21, 2026</p>
+                    <h3 class="launch-title">Ariane 7 — Mars Sample Return</h3>
+                    <p class="launch-location"><i class="fas fa-map-marker-alt"></i> Kourou, French Guiana</p>
+                    <p class="launch-desc">Returning the first soil samples from Mars to Earth.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-dot"><i class="fas fa-rocket"></i></div>
+                <div class="launch-card">
+                    <p class="launch-date"><i class="far fa-calendar-alt"></i> DEC 15, 2026</p>
+                    <h3 class="launch-title">New Glenn — Titan Orbiter</h3>
+                    <p class="launch-location"><i class="fas fa-map-marker-alt"></i> LC-36, FL</p>
+                    <p class="launch-desc">Multi-year mission to study Titan's atmosphere and lakes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <footer id="contact" class="footer-section">
+    <div class="container-fluid px-5">
+        <div class="row gy-5">
+            <div class="col-lg-4 col-md-12">
+                <a class="navbar-brand logo mb-3 d-block" href="#"><i class="fas fa-rocket"></i> COSMIC<span>X</span></a>
+                <p class="footer-about">
+                    Pioneering humanity's path to the stars. Join the mission and <br>
+                    explore what lies beyond our pale blue dot.
+                </p>
+                <div class="social-links mt-4">
+                    <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#"><i class="fas fa-globe"></i></a>
+                    <a href="#"><i class="fas fa-camera"></i></a>
+                    <a href="#"><i class="fas fa-comment-dots"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 px-lg-5">
+                <h5 class="footer-heading">EXPLORE</h5>
+                <ul class="footer-links">
+                    <li><a href="#">Missions</a></li>
+                    <li><a href="#">Planets</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Launches</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h5 class="footer-heading heading-purple">CONTACT</h5>
+                <ul class="contact-info">
+                    <li>mission@cosmicx.space</li>
+                    <li>+1 (555) STAR-237</li>
+                    <li>Houston, TX • Earth</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom d-flex justify-content-between align-items-center">
+            <p>© 2026 CosmicX. All rights reserved across the galaxy.</p>
+            <p class="latin-text">AD ASTRA • PER ASPERA</p>
+        </div>
+    </div>
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
+</body>
+</html>
